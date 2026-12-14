@@ -73,7 +73,9 @@ class HomeViewController: UIViewController {
         default:      baseName = "night"
         }
 
-        return baseName
+        let month = calendar.component(.month, from: now)
+        let isWinter = month == 12 || month == 1 || month == 2
+        return isWinter ? "winter_\(baseName)" : baseName
     }
 
     private var player: AVPlayer?
