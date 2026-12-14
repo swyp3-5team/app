@@ -12,7 +12,6 @@ import RxSwift
 import RxCocoa
 
 enum MyPageMenu: String, CaseIterable {
-    case characterTone = "캐릭터 말투 변경"
     case notice = "공지사항"
     case inquiry = "문의하기"
     case termsOfService = "서비스 이용약관"
@@ -20,8 +19,6 @@ enum MyPageMenu: String, CaseIterable {
     
     var viewController: UIViewController {
         switch self {
-        case .characterTone:
-            return CharacterToneViewController(viewModel: MyViewModel())
         case .notice:
             return NoticeViewController(viewModel: MyViewModel())
         case .termsOfService:
