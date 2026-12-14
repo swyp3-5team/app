@@ -71,12 +71,13 @@ class CustomTabBarViewController: UITabBarController {
 
     // 홈에서 입력한 내용을 채팅 탭으로 전달하며 이동. 채팅 VC를 새로 만들어 교체해
     // 기존 initialMessage/initialImage 전송 흐름을 그대로 재사용한다.
-    func routeToChatTab(message: String? = nil, image: UIImage? = nil, interstitialAd: InterstitialAd? = nil) {
+    func routeToChatTab(message: String? = nil, image: UIImage? = nil, inputMethod: InputMethod = .text, interstitialAd: InterstitialAd? = nil) {
         let chatVC = ChatViewController(
             calendarViewModel: calendarViewModel,
             interstitialAd: interstitialAd,
             initialMessage: message,
-            initialImage: image
+            initialImage: image,
+            initialInputMethod: inputMethod
         )
 
         if var vcs = viewControllers, vcs.count > 1 {
@@ -90,8 +91,12 @@ class CustomTabBarViewController: UITabBarController {
     }
     
     func configureUI() {
-        tabBar.isHidden = true
-        
+        // UITabBar 자체(tabBar.isHidden)가 아니라 컨트롤러 레벨 API로 숨긴다. (iOS 18.0+)
+        // iOS 26+의 새 floating 탭바는 숨겨도 하단 safe area를 예약하는데,
+        // setTabBarHidden은 그 예약 inset까지 제거해줘 하단 inset이 34로 복원된다.
+        // (tabBar.isHidden은 시각적으로만 숨겨 iOS 27에서 하단이 90을 초과 → 탭바 위 간격 발생)
+        setTabBarHidden(true, animated: false)
+
         view.addSubview(customTabBar)
         additionalSafeAreaInsets.bottom = 90 - 34
         
