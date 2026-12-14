@@ -452,6 +452,14 @@ class RecordViewController: UIViewController {
                 self.updateFilterButtonText()
             })
             .disposed(by: disposeBag)
+
+        // 카테고리 로드 완료 시 아이콘·색 반영
+        CategoryStore.shared.categories
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] _ in
+                self?.tableView.reloadData()
+            })
+            .disposed(by: disposeBag)
     }
     
     private func updateFilterButtonText() {

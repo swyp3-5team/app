@@ -26,8 +26,8 @@ enum CategoryColor {
         rgb(0x748FFC), rgb(0x9775FA), rgb(0xDA77F2), rgb(0xF783AC),
     ]
 
-    static func color(id: Int, isDefault: Bool) -> UIColor {
-        if isDefault, let name = defaultAssetNames[id], let color = UIColor(named: name) {
+    static func color(id: Int) -> UIColor {
+        if let name = defaultAssetNames[id], let color = UIColor(named: name) {
             return color
         }
         return palette[paletteIndex(for: id)]

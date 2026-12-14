@@ -32,6 +32,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func showMain() {
+        CategoryStore.shared.load()
         let mainVC = UINavigationController(rootViewController: CustomTabBarViewController())
         changeRootViewController(mainVC)
     }

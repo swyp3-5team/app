@@ -38,10 +38,10 @@ final class CalendarViewModel {
 
     // 내역-기록
     let filteredTransactions = BehaviorRelay<[String: [Transaction]]>(value: [:])
-    let selectedCategories = BehaviorRelay<Set<ExpenseCategory>>(value: [])
-    var tempSelectedCategories: Set<ExpenseCategory> = []
-    let selectedIncomeCategories = BehaviorRelay<Set<IncomeCategory>>(value: [])
-    var tempSelectedIncomeCategories: Set<IncomeCategory> = []
+    let selectedCategories = BehaviorRelay<Set<Int>>(value: [])
+    var tempSelectedCategories: Set<Int> = []
+    let selectedIncomeCategories = BehaviorRelay<Set<Int>>(value: [])
+    var tempSelectedIncomeCategories: Set<Int> = []
     var sortedDateKeys: [String] = []
     
     let selectedIndex = BehaviorRelay<Int>(value: 0)
@@ -154,11 +154,11 @@ final class CalendarViewModel {
         Task {
             do {
                 var result: [CategoryStatistic] = []
-                for category in IncomeCategory.allCases {
-                    let transactions = try await transactionAPI.getCategoryTransactions(yearMonth: yearMonthString, categoryId: category.rawValue)
+                for category in CategoryStore.shared.incomeCategories {
+                    let transactions = try await transactionAPI.getCategoryTransactions(yearMonth: yearMonthString, categoryId: category.id)
                     let total = Double(transactions.reduce(0) { $0 + $1.amount })
                     guard total > 0 else { continue }
-                    result.append(CategoryStatistic(categoryId: category.rawValue, categoryName: category.name, totalAmount: total))
+                    result.append(CategoryStatistic(categoryId: category.id, categoryName: category.name, totalAmount: total))
                 }
                 let sorted = result.sorted { $0.totalAmount > $1.totalAmount }
                 categoryStatistics.accept(sorted)
@@ -188,15 +188,10 @@ final class CalendarViewModel {
                     return false
                 }
 
-                if let expenseCat = ExpenseCategory(rawValue: maxItem.categoryId) {
-                    return selectedExpense.contains(expenseCat)
+                if CategoryStore.shared.isIncome(id: maxItem.categoryId) {
+                    return selectedIncome.contains(maxItem.categoryId)
                 }
-
-                if let incomeCat = IncomeCategory(rawValue: maxItem.categoryId) {
-                    return selectedIncome.contains(incomeCat)
-                }
-
-                return false
+                return selectedExpense.contains(maxItem.categoryId)
             }
 
             if !filteredList.isEmpty {

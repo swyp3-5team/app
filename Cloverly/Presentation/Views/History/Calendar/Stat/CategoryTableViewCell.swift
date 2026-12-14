@@ -95,7 +95,7 @@ class CategoryTableViewCell: UITableViewCell {
     }
     
     func configure(color: UIColor, name: String, amount: Double, percent: Double, categoryId: Int) {
-        let icon = ExpenseCategory(rawValue: categoryId)?.icon ?? "💸"
+        let icon = CategoryStore.shared.emoji(id: categoryId)
         titleLabel.text = "\(icon) \(name)"
         indicatorView.backgroundColor = color
         

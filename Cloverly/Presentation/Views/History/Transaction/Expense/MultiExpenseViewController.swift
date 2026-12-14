@@ -307,7 +307,7 @@ class MultiExpenseViewController: UIViewController {
                 updated.transactionInfoList[index].name = newName
                 updated.transactionInfoList[index].amount = newAmount
                 updated.transactionInfoList[index].categoryId = newCategoryId
-                updated.transactionInfoList[index].categoryName = ExpenseCategory(rawValue: newCategoryId)?.name ?? "기타"
+                updated.transactionInfoList[index].categoryName = CategoryStore.shared.name(id: newCategoryId)
                 updated.totalAmount = updated.transactionInfoList.reduce(0) { $0 + $1.amount }
                 self.amountLabel.text = "총 금액 \(updated.totalAmount.withComma)원"
                 self.amountLabel.textColor = updated.totalAmount == 0 ? .gray6 : .gray1
@@ -373,7 +373,7 @@ class MultiExpenseViewController: UIViewController {
                 name: newName,
                 amount: newAmount,
                 categoryId: newCategoryId,
-                categoryName: ExpenseCategory(rawValue: newCategoryId)?.name ?? "기타"
+                categoryName: CategoryStore.shared.name(id: newCategoryId)
             )
             currentData.transactionInfoList.append(newInfo)
             currentData.totalAmount = currentData.transactionInfoList.reduce(0) { $0 + $1.amount }
@@ -451,7 +451,9 @@ class MultiExpenseViewController: UIViewController {
 
         guard var current = viewModel.currentTransaction.value else { return }
         let items = info.transactions.map { dto -> TransactionInfo in
-            let categoryId = ExpenseCategory.allCases.first(where: { $0.name == dto.categoryName })?.rawValue ?? ExpenseCategory.other.rawValue
+            let categoryId = CategoryStore.shared.expenseCategories.first(where: { $0.name == dto.categoryName })?.id
+                ?? CategoryStore.shared.expenseCategories.first(where: { $0.name == "기타" })?.id
+                ?? 15
             return TransactionInfo(transactionId: nil, name: dto.name, amount: dto.amount, categoryId: categoryId, categoryName: dto.categoryName)
         }
         current.transactionInfoList = items

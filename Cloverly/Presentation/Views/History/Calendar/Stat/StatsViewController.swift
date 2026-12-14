@@ -168,6 +168,16 @@ class StatsViewController: UIViewController {
             })
             .disposed(by: disposeBag)
 
+        // 카테고리 로드 완료 시 아이콘·색 반영
+        CategoryStore.shared.categories
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] _ in
+                guard let self else { return }
+                self.setChartData(data: self.viewModel.categoryStatistics.value)
+                self.categoryTableView.reloadData()
+            })
+            .disposed(by: disposeBag)
+
         viewModel.selectedIndex
             .distinctUntilChanged()
             .skip(1) // 초기값은 viewDidLoad에서 직접 호출
@@ -197,8 +207,7 @@ class StatsViewController: UIViewController {
     }
 
     private func categoryColor(for categoryId: Int) -> UIColor {
-        if let expense = ExpenseCategory(rawValue: categoryId) { return expense.color }
-        return IncomeCategory(rawValue: categoryId)?.color ?? .systemTeal
+        CategoryStore.shared.color(id: categoryId)
     }
     
     func setChartData(data: [CategoryStatistic]) {

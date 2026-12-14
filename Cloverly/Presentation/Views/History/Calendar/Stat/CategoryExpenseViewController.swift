@@ -19,7 +19,7 @@ class CategoryExpenseViewController: UIViewController {
 
     private lazy var dateLabel: AppLabel = {
         let label = AppLabel()
-        let icon = ExpenseCategory(rawValue: categoryId)?.icon ?? "💸"
+        let icon = CategoryStore.shared.emoji(id: categoryId)
         label.text = "\(icon) \(categoryName)"
         label.textColor = .gray3
         label.typography = .b7
@@ -109,7 +109,7 @@ class CategoryExpenseViewController: UIViewController {
         summaryRowView.addSubview(countLabel)
         summaryRowView.addSubview(paymentStackView)
 
-        let isIncome = IncomeCategory(rawValue: categoryId) != nil
+        let isIncome = CategoryStore.shared.isIncome(id: categoryId)
         paymentStackView.isHidden = isIncome
 
         dateLabel.snp.makeConstraints {
@@ -198,8 +198,8 @@ extension CategoryExpenseViewController: UITableViewDataSource, UITableViewDeleg
             return UITableViewCell()
         }
         let transaction = groupedTransactions[indexPath.section].transactions[indexPath.row]
-        let isIncome = IncomeCategory(rawValue: categoryId) != nil
-        let color = isIncome ? IncomeCategory.from(id: categoryId).color : ExpenseCategory.from(id: categoryId).color
+        let isIncome = CategoryStore.shared.isIncome(id: categoryId)
+        let color = CategoryStore.shared.color(id: categoryId)
         cell.configure(with: transaction, color: color, isIncome: isIncome)
         return cell
     }

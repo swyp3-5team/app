@@ -93,7 +93,7 @@ class ExpenseListViewCell: UITableViewCell {
         subtitleLabel.text = isIncome ? topCategory : "\(transaction.emotion.displayName) · \(topCategory)"
         indicatorView.backgroundColor = transaction.transactionInfoList
             .max { $0.amount < $1.amount }
-            .map { isIncome ? IncomeCategory.from(id: $0.categoryId).color : ExpenseCategory.from(id: $0.categoryId).color }
+            .map { CategoryStore.shared.color(id: $0.categoryId) }
         priceLabel.text = isIncome ? "\(transaction.totalAmount.withComma)원" : "-\(transaction.totalAmount.withComma)원"
     }
 

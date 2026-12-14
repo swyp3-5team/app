@@ -9,9 +9,9 @@ import UIKit
 import SnapKit
 
 class IncomeCategoryPickerViewController: UIViewController {
-    var onSelect: ((IncomeCategory) -> Void)?
+    var onSelect: ((Category) -> Void)?
     private var selectedId: Int?
-    private let categories = IncomeCategory.allCases
+    private let categories = CategoryStore.shared.incomeCategories
 
     // MARK: - UI
 
@@ -124,7 +124,7 @@ class IncomeCategoryPickerViewController: UIViewController {
 
     private func syncSelection() {
         guard let selectedId else { return }
-        if let index = categories.firstIndex(where: { $0.rawValue == selectedId }) {
+        if let index = categories.firstIndex(where: { $0.id == selectedId }) {
             collectionView.selectItem(at: IndexPath(item: index, section: 0), animated: false, scrollPosition: [])
             updateConfirmButton(enabled: true)
         }
@@ -147,7 +147,7 @@ extension IncomeCategoryPickerViewController: UICollectionViewDataSource, UIColl
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        selectedId = categories[indexPath.item].rawValue
+        selectedId = categories[indexPath.item].id
         updateConfirmButton(enabled: true)
     }
 }

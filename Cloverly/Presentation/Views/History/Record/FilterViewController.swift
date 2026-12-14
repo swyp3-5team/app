@@ -14,8 +14,8 @@ class FilterViewController: UIViewController {
     private let viewModel: CalendarViewModel
     private let disposeBag = DisposeBag()
 
-    private let expenseCategories = ExpenseCategory.allCases
-    private let incomeCategories = IncomeCategory.allCases
+    private let expenseCategories = CategoryStore.shared.expenseCategories
+    private let incomeCategories = CategoryStore.shared.incomeCategories
 
     // MARK: - Views
 
@@ -237,12 +237,12 @@ class FilterViewController: UIViewController {
             allChipCollectionView.selectItem(at: IndexPath(item: 0, section: 0), animated: false, scrollPosition: [])
         } else {
             for (index, category) in expenseCategories.enumerated() {
-                if viewModel.tempSelectedCategories.contains(category) {
+                if viewModel.tempSelectedCategories.contains(category.id) {
                     expenseCollectionView.selectItem(at: IndexPath(item: index, section: 0), animated: false, scrollPosition: [])
                 }
             }
             for (index, category) in incomeCategories.enumerated() {
-                if viewModel.tempSelectedIncomeCategories.contains(category) {
+                if viewModel.tempSelectedIncomeCategories.contains(category.id) {
                     incomeCollectionView.selectItem(at: IndexPath(item: index, section: 0), animated: false, scrollPosition: [])
                 }
             }
@@ -300,9 +300,9 @@ extension FilterViewController: UICollectionViewDataSource, UICollectionViewDele
         deselectAllChip()
 
         if collectionView === expenseCollectionView {
-            viewModel.tempSelectedCategories.insert(expenseCategories[indexPath.item])
+            viewModel.tempSelectedCategories.insert(expenseCategories[indexPath.item].id)
         } else {
-            viewModel.tempSelectedIncomeCategories.insert(incomeCategories[indexPath.item])
+            viewModel.tempSelectedIncomeCategories.insert(incomeCategories[indexPath.item].id)
         }
     }
 
@@ -313,9 +313,9 @@ extension FilterViewController: UICollectionViewDataSource, UICollectionViewDele
         }
 
         if collectionView === expenseCollectionView {
-            viewModel.tempSelectedCategories.remove(expenseCategories[indexPath.item])
+            viewModel.tempSelectedCategories.remove(expenseCategories[indexPath.item].id)
         } else {
-            viewModel.tempSelectedIncomeCategories.remove(incomeCategories[indexPath.item])
+            viewModel.tempSelectedIncomeCategories.remove(incomeCategories[indexPath.item].id)
         }
 
         let nothingSelected = viewModel.tempSelectedCategories.isEmpty && viewModel.tempSelectedIncomeCategories.isEmpty

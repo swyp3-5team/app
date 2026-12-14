@@ -276,9 +276,8 @@ class SingleExpenseViewController: UIViewController {
                 self.nameTextField.font = name.isEmpty ? Typography.b3.uiFont : Typography.b1.uiFont
                 self.nameFilled.accept(!name.isEmpty)
 
-                if let item = transaction.transactionInfoList.first,
-                   let category = ExpenseCategory(rawValue: item.categoryId) {
-                    self.categoryLabelView.text = category.fullDisplay
+                if let item = transaction.transactionInfoList.first {
+                    self.categoryLabelView.text = CategoryStore.shared.fullDisplay(id: item.categoryId)
                     self.categoryLabelView.typography = .b1
                     self.categoryLabelView.textColor = .gray1
                 }
@@ -343,7 +342,7 @@ class SingleExpenseViewController: UIViewController {
             name: name,
             amount: current.totalAmount,
             categoryId: categoryId,
-            categoryName: ExpenseCategory(rawValue: categoryId)?.name ?? "기타"
+            categoryName: CategoryStore.shared.name(id: categoryId)
         )
         current.transactionInfoList = [item]
         viewModel.currentTransaction.accept(current)
@@ -371,7 +370,7 @@ class SingleExpenseViewController: UIViewController {
         let pickerVC = ExpenseCategoryPickerViewController(selectedId: viewModel.selectedCategoryId.value)
         pickerVC.onSelect = { [weak self] category in
             guard let self else { return }
-            viewModel.selectedCategoryId.accept(category.rawValue)
+            viewModel.selectedCategoryId.accept(category.id)
             self.categoryLabelView.text = category.fullDisplay
             self.categoryLabelView.typography = .b1
             self.categoryLabelView.textColor = .gray1

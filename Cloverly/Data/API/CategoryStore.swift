@@ -79,8 +79,16 @@ final class CategoryStore: @unchecked Sendable {
         category(id: id)?.name ?? "기타"
     }
 
+    func fullDisplay(id: Int) -> String {
+        "\(emoji(id: id)) \(name(id: id))"
+    }
+
     func color(id: Int) -> UIColor {
-        CategoryColor.color(id: id, isDefault: category(id: id)?.isDefault ?? false)
+        CategoryColor.color(id: id)
+    }
+
+    func isIncome(id: Int) -> Bool {
+        category(id: id)?.type == .income
     }
 
     var expenseCategories: [Category] {

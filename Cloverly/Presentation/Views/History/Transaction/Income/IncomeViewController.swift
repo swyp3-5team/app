@@ -213,9 +213,8 @@ class IncomeViewController: UIViewController {
                 self.memoTextField.text = memo
                 self.memoTextField.font = memo.isEmpty ? Typography.b3.uiFont : Typography.b1.uiFont
 
-                if let categoryId = self.viewModel.selectedCategoryId.value,
-                   let category = IncomeCategory(rawValue: categoryId) {
-                    self.categoryLabelView.text = category.fullDisplay
+                if let categoryId = self.viewModel.selectedCategoryId.value {
+                    self.categoryLabelView.text = CategoryStore.shared.fullDisplay(id: categoryId)
                     self.categoryLabelView.typography = .b1
                     self.categoryLabelView.textColor = .gray1
                 }
@@ -272,7 +271,7 @@ class IncomeViewController: UIViewController {
         let pickerVC = IncomeCategoryPickerViewController(selectedId: viewModel.selectedCategoryId.value)
         pickerVC.onSelect = { [weak self] category in
             guard let self else { return }
-            self.viewModel.editCategory(id: category.rawValue, name: category.name)
+            self.viewModel.editCategory(id: category.id, name: category.name)
             self.categoryLabelView.text = category.fullDisplay
             self.categoryLabelView.typography = .b1
             self.categoryLabelView.textColor = .gray1
@@ -288,7 +287,7 @@ class IncomeViewController: UIViewController {
         guard current.totalAmount > 0 else { return }
 
         let categoryId = viewModel.selectedCategoryId.value ?? 0
-        let categoryName = IncomeCategory(rawValue: categoryId)?.name ?? ""
+        let categoryName = CategoryStore.shared.name(id: categoryId)
         let name = nameTextField.text ?? ""
 
         let item = TransactionInfo(

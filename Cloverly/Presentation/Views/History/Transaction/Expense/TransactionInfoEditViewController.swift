@@ -35,11 +35,8 @@ class TransactionInfoEditViewController: UIViewController {
     }
 
     private lazy var categories: [CategoryItem] = {
-        if isIncome {
-            return IncomeCategory.allCases.map { CategoryItem(id: $0.rawValue, displayText: $0.fullDisplay) }
-        } else {
-            return ExpenseCategory.allCases.map { CategoryItem(id: $0.rawValue, displayText: $0.fullDisplay) }
-        }
+        let source = isIncome ? CategoryStore.shared.incomeCategories : CategoryStore.shared.expenseCategories
+        return source.map { CategoryItem(id: $0.id, displayText: $0.fullDisplay) }
     }()
     
     // MARK: - UI Components
