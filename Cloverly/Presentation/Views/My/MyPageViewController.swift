@@ -114,7 +114,7 @@ extension MyPageViewController: UITableViewDelegate, UITableViewDataSource {
         case 0:
             return 1
         case 1:
-            return 5
+            return menuItems.count
         default:
             return 0
         }
@@ -148,8 +148,9 @@ extension MyPageViewController: UITableViewDelegate, UITableViewDataSource {
             let vc = ProfileViewController()
             navigationController?.pushViewController(vc, animated: true)
         case 1:
-            switch indexPath.row {
-            case 2:
+            let menu = menuItems[indexPath.row]
+            switch menu {
+            case .inquiry:
                 if MFMailComposeViewController.canSendMail() {
                     let composeVC = MFMailComposeViewController()
                     composeVC.mailComposeDelegate = self
@@ -177,7 +178,6 @@ extension MyPageViewController: UITableViewDelegate, UITableViewDataSource {
                     showSendMailErrorAlert()
                 }
             default:
-                let menu = menuItems[indexPath.row]
                 navigationController?.pushViewController(menu.viewController, animated: true)
             }
         default:
